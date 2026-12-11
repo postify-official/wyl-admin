@@ -1,0 +1,36 @@
+name: wyl_admin
+description: WYL Admin - operations console for the WYL passenger and driver apps.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase (same project + Firestore database as the passenger / driver apps)
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.7.0
+  cloud_firestore: ^5.6.12
+
+  # App plumbing
+  provider: ^6.1.2
+  go_router: ^14.8.1
+  shared_preferences: ^2.3.2
+  intl: ^0.19.0
+
+  # UI
+  google_fonts: ^6.2.1
+  fl_chart: 0.69.0
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

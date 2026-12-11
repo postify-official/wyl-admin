@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "785003350510",
+    "firebase_url": "https://farmriding-driver-default-rtdb.firebaseio.com",
+    "project_id": "farmriding-driver",
+    "storage_bucket": "farmriding-driver.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785003350510:android:ac777997f59cd9e57c26ff",
+        "android_client_info": {
+          "package_name": "com.ride_hailing.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3_wiWx3xIMaVYgx4AipeEilFmwjy2HSA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785003350510:android:0a4263ed2abbf3f07c26ff",
+        "android_client_info": {
+          "package_name": "com.ride_hailing.passenger"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3_wiWx3xIMaVYgx4AipeEilFmwjy2HSA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:785003350510:android:eec58626a4c7ff687c26ff",
+        "android_client_info": {
+          "package_name": "com.wyl.appp.wyl_admin"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB3_wiWx3xIMaVYgx4AipeEilFmwjy2HSA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

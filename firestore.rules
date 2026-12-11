@@ -1,0 +1,113 @@
+// ---------------------------------------------------------------------------
+// WYL Admin: Firestore rules ADDITIONS
+//
+// Do NOT replace your existing rules with this file. Copy the helper function
+// and the match blocks below INTO your existing
+//   service cloud.firestore { match /databases/{database}/documents { ... } }
+// block. Firestore ORs all matching `allow` rules, so your passenger and
+// driver rules keep working unchanged and these only add admin access.
+//
+// Deploy to the "framriding" database (not "(default)"):
+//   firebase deploy --only firestore:rules      (with the database set in
+//   firebase.json -> "firestore": [{ "database": "framriding", "rules": ... }])
+// or paste into Firebase console -> Firestore -> framriding -> Rules.
+// ---------------------------------------------------------------------------
+
+function isAdmin() {
+  return request.auth != null
+    && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+    && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.get('disabled', false) != true;
+}
+
+// An admin may read ONLY their own admin document (used at sign-in).
+// Create admin documents in the Firebase console (see README), never from apps.
+match /admins/{uid} {
+  allow get: if request.auth != null && request.auth.uid == uid;
+  allow list, create, update, delete: if false;
+}
+
+// ----- Rides -----------------------------------------------------------------
+match /rides/{rideId} {
+  allow read: if isAdmin();
+  // Cancel and reassign only. No other field can be changed by an admin.
+  allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+    'status', 'cancelledAt', 'cancelledBy', 'cancelledByAdmin', 'cancelledByUid',
+    'cancelReason', 'cancellationFee',
+    'driverId', 'driverName', 'driverPhone', 'vehicle', 'plate',
+    'driverPhotoUrl', 'vehiclePhotoUrl', 'driverRating', 'driverRatingCount',
+    'acceptedAt', 'arrivedAt',
+    'reassignedAt', 'reassignedBy', 'reassignReason', 'previousDriverId'
+  ]);
+}
+
+match /ride_chats/{rideId}/messages/{messageId} {
+  allow read: if isAdmin();
+}
+
+// Mirrors written when an admin cancels or reassigns a ride.
+match /driver_trips/{driverId} {
+  allow read, write: if isAdmin();
+}
+match /ride_offers/{offerId} {
+  allow read: if isAdmin();
+  allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+}
+
+// ----- Drivers ----------------------------------------------------------------
+match /driver_applications/{uid} {
+  allow read: if isAdmin();
+  allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+    'status', 'statusReason', 'documentReviews', 'approvedCategories',
+    'vehicleReview', 'reviewedAt', 'reviewedBy', 'approvedAt'
+  ]);
+}
+
+// Live positions: read for the map; write to force a blocked driver offline.
+match /driver_locations/{uid} {
+  allow read: if isAdmin();
+  allow write: if isAdmin();
+}
+
+// ----- Fleet owners -----------------------------------------------------------
+match /fleets/{fleetId} {
+  allow read: if isAdmin();
+  allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+    'status', 'reason', 'documentReviews', 'reviewedAt', 'reviewedBy', 'approvedAt'
+  ]);
+}
+match /fleets/{fleetId}/members/{memberId} {
+  allow read: if isAdmin();
+}
+
+// Fleet vehicles. The collection-group rule lets the panel list vehicles of
+// ALL fleets in one query (requires `rules_version = '2';` at the top of the
+// whole rules file).
+match /{path=**}/vehicles/{vehicleId} {
+  allow read: if isAdmin();
+}
+match /fleets/{fleetId}/vehicles/{vehicleId} {
+  allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+    'status', 'statusReason', 'documentReviews', 'reviewedAt', 'reviewedBy', 'approvedAt'
+  ]);
+}
+
+// ----- Customers --------------------------------------------------------------
+match /passengers/{uid} {
+  allow read: if isAdmin();
+  allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+    'blocked', 'blockedReason', 'blockedAt', 'blockedBy', 'unblockedAt'
+  ]);
+}
+
+// ----- Pricing ----------------------------------------------------------------
+// Keep your existing read rule for config/pricing (the passenger app reads it).
+match /config/pricing {
+  allow write: if isAdmin();
+}
+
+// ----- Activity log -----------------------------------------------------------
+match /admin_audit/{entryId} {
+  allow read: if isAdmin();
+  allow create: if isAdmin() && request.resource.data.adminUid == request.auth.uid;
+  allow update, delete: if false;
+}

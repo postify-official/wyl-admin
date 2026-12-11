@@ -1,0 +1,40 @@
+[debug] [2026-12-08T12:38:01.636Z] ----------------------------------------------------------------------
+[debug] [2026-12-08T12:38:01.641Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js projects:list --json
+[debug] [2026-12-08T12:38:01.642Z] CLI Version:   15.38.1
+[debug] [2026-12-08T12:38:01.642Z] Platform:      win32
+[debug] [2026-12-08T12:38:01.642Z] Node Version:  v24.18.1
+[debug] [2026-12-08T12:38:01.642Z] Detected Agent: unknown
+[debug] [2026-12-08T12:38:01.642Z] Time:          Tue Dec 08 2026 17:38:01 GMT+0500 (Pakistan Standard Time)
+[debug] [2026-12-08T12:38:01.642Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-08T12:38:02.012Z] Object "" in "firebase.json" has unknown property: {"additionalProperty":"flutter"}
+[debug] [2026-12-08T12:38:02.016Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-08T12:38:02.017Z] > authorizing via signed-in user (framride1@gmail.com)
+[debug] [2026-12-08T12:38:02.095Z] Checked if tokens are valid: false, expires at: 1796574050383
+[debug] [2026-12-08T12:38:02.096Z] Checked if tokens are valid: false, expires at: 1796574050383
+[debug] [2026-12-08T12:38:02.096Z] > refreshing access token with scopes: []
+[debug] [2026-12-08T12:38:02.104Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-08T12:38:02.104Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-08T12:38:12.826Z] *** [apiv2] error from fetch(https://www.googleapis.com/oauth2/v3/token, {"headers":{},"method":"POST","body":"[omitted]"}): ConnectTimeoutError: Connect Timeout Error (attempted address: www.googleapis.com:443, timeout: 10000ms)
+[error] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-12-08T12:38:12.826Z] Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+[debug] [2026-12-08T12:38:17.843Z] Analytics tracking failed during error path: Timed out. {}
+[debug] [2026-12-08T12:38:17.882Z] FirebaseError: Authentication Error: Your credentials are no longer valid. Please run firebase login --reauth
+
+For CI servers and headless environments, generate a new token with firebase login:ci
+    at invalidCredentialError (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\auth.js:177:12)
+    at refreshTokens (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\auth.js:618:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async getAccessToken (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:55:18)
+    at async Client.addAuthHeader (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:263:21)
+    at async Client.request (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:210:34)
+    at async getProjectPage (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:301:17)
+    at async getFirebaseProjectPage (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:318:23)
+    at async listFirebaseProjects (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\management\projects.js:347:29)
+    at async Command.actionFn (C:\Users\HAJI LAPTOP G55\AppData\Roaming\npm\node_modules\firebase-tools\lib\commands\projects-list.js:51:20)
+[error] 
+[error] Error: Failed to list Firebase projects. See firebase-debug.log for more info.
